@@ -1,5 +1,8 @@
 # Ollama Chat - Local LLM UI
 
+<img width="1886" height="902" alt="image" src="https://github.com/user-attachments/assets/9fd0ab02-a96e-4be2-829c-c1fccd81a340" />
+
+
 A ChatGPT-style web interface for chatting with locally running LLMs via Ollama. This application works completely offline and does not use any external LLM APIs.
 
 ![Tech Stack](https://img.shields.io/badge/React-18-blue) ![Tech Stack](https://img.shields.io/badge/Vite-5-purple) ![Tech Stack](https://img.shields.io/badge/Tailwind-3-cyan) ![Tech Stack](https://img.shields.io/badge/Express-4-green)
@@ -353,3 +356,7 @@ app.use(express.static('../frontend/dist'));
 ## License
 
 MIT
+
+App Screenshot:
+
+
