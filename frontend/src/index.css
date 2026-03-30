@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== Base ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0f;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== Background Pattern ========== */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ========== Glassmorphism ========== */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(18, 18, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ========== Gradient Accents ========== */
+.gradient-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.5), transparent);
+}
+
+.gradient-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.08) 0%, transparent 60%);
+}
+
+/* ========== Markdown Content ========== */
+.markdown-content {
+  @apply leading-relaxed;
+  color: #e2e8f0;
+}
+
+.markdown-content p {
+  @apply mb-3 last:mb-0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  @apply font-semibold mb-2 mt-4 first:mt-0 text-white;
+}
+
+.markdown-content h1 {
+  @apply text-xl;
+}
+
+.markdown-content h2 {
+  @apply text-lg;
+}
+
+.markdown-content h3 {
+  @apply text-base;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  @apply ml-5 mb-3;
+}
+
+.markdown-content ul {
+  @apply list-disc;
+}
+
+.markdown-content ol {
+  @apply list-decimal;
+}
+
+.markdown-content li {
+  @apply mb-1;
+  color: #e2e8f0;
+}
+
+.markdown-content li::marker {
+  color: #475569;
+}
+
+.markdown-content blockquote {
+  @apply pl-4 italic my-3;
+  border-left: 2px solid rgba(14, 165, 233, 0.3);
+  color: #94a3b8;
+}
+
+.markdown-content a {
+  color: #0ea5e9;
+  transition: color 0.15s;
+}
+
+.markdown-content a:hover {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+
+.markdown-content table {
+  @apply w-full border-collapse my-3;
+}
+
+.markdown-content th,
+.markdown-content td {
+  @apply px-3 py-2 text-left text-sm;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.markdown-content th {
+  @apply font-medium;
+  background: #1a1a2e;
+  color: #94a3b8;
+}
+
+.markdown-content td {
+  color: #e2e8f0;
+}
+
+/* ========== Code Blocks ========== */
+.code-block-wrapper {
+  @apply relative my-3 rounded-lg overflow-hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.code-block-header {
+  @apply flex justify-between items-center px-4 py-2 text-xs;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ========== Typing Indicator ========== */
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* ========== Streaming Cursor ========== */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.streaming-cursor {
+  animation: blink 0.8s steps(1) infinite;
+}
+
+/* ========== Textarea ========== */
+textarea {
+  field-sizing: content;
+  min-height: 24px;
+  max-height: 200px;
+}
+
+/* ========== Focus Styles ========== */
+*:focus {
+  @apply outline-none;
+}
+
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.5), 0 0 0 3px rgba(10, 10, 15, 1);
+}
+
+/* ========== Selection ========== */
+::selection {
+  background: rgba(14, 165, 233, 0.3);
+}
